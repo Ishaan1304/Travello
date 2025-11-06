@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="booking">
+  <h2>Book Your Trip to {{ dest.name }}</h2>
+  <img src="{{ dest.image.url }}" alt="{{ dest.name }}" style="width:300px;">
+  <p>{{ dest.desc }}</p>
+  <p>Price: ₹{{ dest.price }}</p>
+
+  <form action="#" method="POST">
+    {% csrf_token %}
+    <label>Your Name:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" name="email" required><br><br>
+
+    <label>Number of Tickets:</label><br>
+    <input type="number" name="tickets" min="1" required><br><br>
+
+    <button type="submit">Confirm Booking</button>
+  </form>
+</section>
+
+{% endblock %}

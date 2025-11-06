@@ -1,0 +1,38 @@
+
+
+
+{% extends 'base.html' %}
+{% block content %}
+{% load static %} 
+{% static "images" as baseUrl %}
+
+<section class="hero">
+  <img src="{% static 'images/beach.jpeg' %}" alt="Beach" class="hero-img">
+  <div class="hero-text">
+    <h2>Discover Beautiful Places</h2>
+    <p>Plan your next adventure with Travel Explorer!</p>
+  </div>
+</section>
+
+<section class="destinations">
+  <h2>Popular Destinations</h2>
+  <div class="cards">
+
+    {% for dest in dests %}
+    <div class="card">
+      {% if dest.offer %}
+        <p style="text-align: center;">Discount</p>
+      {% endif %}
+      <img src="{{ dest.image.url }}" alt="{{ dest.name }}">
+      <h3>{{ dest.name }}</h3>
+      <p>{{ dest.desc }}</p>
+      <p>Price: ₹{{ dest.price }}</p>
+
+      <!-- Book Now Button -->
+      <a href="/book/{{dest.id}}" class="btn">Book Now</a>
+    </div>
+    {% endfor %}
+
+  </div>
+</section>
+{% endblock %}
